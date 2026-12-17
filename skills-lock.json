@@ -35,13 +35,6 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
-    "lemo-opuscar": {
-      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
-      "computedHash": "5bacd1b5b158501bae3cd00d1492a9bd9437c45096c6a5d21235f3b767520835",
-      "skillPath": "plugin/skills/lemo-opuscar/SKILL.md",
-      "source": "lemomo-ai/lemo-opuscar",
-      "sourceType": "github"
-    },
     "media-use": {
       "commit": "cd263e28451580e8850ac0a37f6dbca98d51c0b9",
       "computedHash": "a04f23ccee0ae06d2dc06c9895e2d2f181feee3ffda024869d56908d326a3ddb",
