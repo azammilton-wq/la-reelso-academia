@@ -41,7 +41,7 @@ function buildPage() {
   CUE.holeA = [868, ay0 - 22];
   // B. not a second keyhole
   PEN([[768, ay0 - 30], [700, 120], [640, 96]], { layer: 'graph', w: 1.5, p: 0.75, ta: 0.1, tb: 0.3 }, ST.v02 + 0.05, 0.14);
-  TXT('the key goes here', 400, 96, 42, { f: 'CM', k: 0.78 }, ST.v02 + 0.2, 0.5);
+  TXT('the key goes here', 400, 96, 42, { f: 'CM', k: 0.78 }, ST.v02 - 0.15, 0.5);
   TXT('not a keyhole!', 250, 450, 44, { f: 'CB', k: 0.85, layer: 'coral', rot: -0.04 }, wt('v02', 'keyhole') - 0.15, 0.45);
 
   // ================= C. the cutaway lock (6.6–12 s) =================
