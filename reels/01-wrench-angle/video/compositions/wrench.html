@@ -1,0 +1,247 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #wr-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 40% at 42% 34%, rgba(255, 181, 71, 0.16), rgba(255, 181, 71, 0) 70%),
+        radial-gradient(ellipse 90% 70% at 50% 45%, #16223a 0%, #0d1424 60%, #070b14 100%);
+    }
+    #wr-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #wr-big {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 300px;
+      text-align: center;
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      font-size: 150px;
+      line-height: 1;
+      color: #5ce1e6;
+      text-shadow: 0 0 40px rgba(92, 225, 230, 0.45);
+    }
+    #wr-big-sub {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 470px;
+      text-align: center;
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+      font-size: 34px;
+      color: #c9d4e3;
+      letter-spacing: 0.04em;
+    }
+  </style>
+  <div id="root" data-composition-id="wrench" data-width="1080" data-height="1920">
+    <div id="wr-bg"></div>
+    <svg id="wr-svg" data-layout-allow-overflow viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f4f7fa" />
+          <stop offset="0.35" stop-color="#b7c1cc" />
+          <stop offset="0.55" stop-color="#e6ebf0" />
+          <stop offset="1" stop-color="#5a6572" />
+        </linearGradient>
+        <radialGradient id="chromeHead" cx="0.4" cy="0.35" r="0.75">
+          <stop offset="0" stop-color="#ffffff" />
+          <stop offset="0.45" stop-color="#c3ccd6" />
+          <stop offset="1" stop-color="#5a6572" />
+        </radialGradient>
+        <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffe3a3" />
+          <stop offset="0.5" stop-color="#d79b3c" />
+          <stop offset="1" stop-color="#8a5a1c" />
+        </linearGradient>
+        <radialGradient id="boltG" cx="0.4" cy="0.35" r="0.8">
+          <stop offset="0" stop-color="#d9dee4" />
+          <stop offset="1" stop-color="#5f6874" />
+        </radialGradient>
+        <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity="0.55" />
+        </filter>
+        <filter id="glowF" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="8" />
+        </filter>
+        <mask id="headMask" maskUnits="userSpaceOnUse" x="-400" y="-400" width="800" height="800">
+          <rect x="-400" y="-400" width="800" height="800" fill="#fff" />
+          <polygon points="-260,-57 32,-57 66,0 32,57 -260,57" fill="#000" />
+        </mask>
+      </defs>
+
+      <!-- stars (static texture) -->
+      <g opacity="0.5" fill="#9fb3d1">
+        <circle cx="96" cy="210" r="2" /><circle cx="988" cy="318" r="1.6" /><circle cx="214" cy="1388" r="1.8" />
+        <circle cx="884" cy="1502" r="2.2" /><circle cx="640" cy="160" r="1.4" /><circle cx="60" cy="900" r="1.5" />
+        <circle cx="1020" cy="1040" r="1.7" /><circle cx="330" cy="1640" r="1.3" /><circle cx="760" cy="1720" r="1.9" />
+        <circle cx="470" cy="250" r="1.2" /><circle cx="150" cy="1150" r="1.4" /><circle cx="940" cy="760" r="1.3" />
+      </g>
+
+      <g id="wr-cam">
+        <!-- engine walls + swing zone (pivot at 380,560; zone 30°..60°) -->
+        <g transform="translate(350,640)">
+          <g id="wr-walls" opacity="0">
+            <path d="M 67.9 152.6 L 362.0 813.1 A 890 890 0 1 1 813.1 362.0 L 152.6 67.9 A 167 167 0 1 0 67.9 152.6 Z" fill="#1c2638" />
+            <path d="M 152.6 67.9 L 813.1 362.0" stroke="#3a4a63" stroke-width="5" />
+            <path d="M 67.9 152.6 L 362.0 813.1" stroke="#3a4a63" stroke-width="5" />
+            <path d="M 0 0 L 692.8 400 A 800 800 0 0 1 400 692.8 Z" fill="#5ce1e6" opacity="0.13" />
+            <path d="M 450 259.8 A 520 520 0 0 1 260 450.3" fill="none" stroke="#5ce1e6" stroke-width="5" stroke-linecap="round" />
+            <text x="-190" y="-150" fill="#8a9cbb" font-family="Poppins, sans-serif" font-weight="700" font-size="44" letter-spacing="10" transform="rotate(-20)">ENGINE</text>
+          </g>
+        </g>
+
+        <!-- straight vs jaw axis lines (static frame at hero angle) -->
+        <g transform="translate(350,640) rotate(30)">
+          <path id="wr-axis" d="M 720 0 L -300 0" pathLength="100" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="100 120" stroke-dashoffset="110" stroke-linecap="round" opacity="0.9" />
+          <path id="wr-jaw" d="M 0 0 L -290 -77.7" pathLength="100" fill="none" stroke="#ff5a5a" stroke-width="6" stroke-dasharray="100 120" stroke-dashoffset="110" stroke-linecap="round" />
+          <path id="wr-arc" d="M -240 0 A 240 240 0 0 1 -231.8 -62.1" pathLength="100" fill="none" stroke="#5ce1e6" stroke-width="10" stroke-dasharray="100 120" stroke-dashoffset="110" stroke-linecap="round" />
+        </g>
+
+        <!-- ghost of the old head position -->
+        <g transform="translate(350,640) rotate(30)">
+          <g id="wr-ghost" opacity="0">
+            <g transform="rotate(15)">
+              <circle cx="14" cy="0" r="104" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="10 10" mask="url(#headMask)" />
+
+            </g>
+          </g>
+        </g>
+
+        <g transform="translate(350,640)">
+          <g id="wr-nutlift" opacity="0">
+            <g id="wr-nutrot">
+              <g transform="rotate(15)" filter="url(#shadow)">
+                <polygon points="63,0 31.5,54.56 -31.5,54.56 -63,0 -31.5,-54.56 31.5,-54.56" fill="url(#brass)" stroke="#6b4512" stroke-width="3" />
+                <circle cx="0" cy="0" r="42" fill="none" stroke="#f6d28a" stroke-width="3" opacity="0.7" />
+                <line x1="0" y1="-54" x2="0" y2="-40" stroke="#6b4512" stroke-width="4" />
+              </g>
+            </g>
+          </g>
+          <g id="wr-bolt" opacity="0">
+            <circle cx="0" cy="0" r="30" fill="url(#boltG)" stroke="#3b434d" stroke-width="2" />
+            <circle cx="0" cy="0" r="21" fill="none" stroke="#7b8590" stroke-width="2" />
+            <circle cx="0" cy="0" r="12" fill="none" stroke="#7b8590" stroke-width="2" />
+          </g>
+
+          <g id="wr-rot">
+            <g id="wr-lift" filter="url(#shadow)">
+              <!-- handle -->
+              <path d="M 95 -44 L 610 -32 L 610 32 L 95 44 Z" fill="url(#chrome)" />
+              <rect x="150" y="-14" width="420" height="28" rx="14" fill="#8793a0" opacity="0.55" />
+              <!-- box end -->
+              <g transform="translate(660,0)">
+                <circle r="62" fill="url(#chromeHead)" />
+                <circle r="34" fill="#0d1424" />
+                <circle r="34" fill="none" stroke="#3d4652" stroke-width="4" />
+              </g>
+              <!-- open-end head, tilted 15° -->
+              <g transform="rotate(15)">
+                <circle cx="14" cy="0" r="104" fill="url(#chromeHead)" mask="url(#headMask)" />
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- glow circle around the jaw -->
+        <g transform="translate(350,640)">
+          <g id="wr-pulse" opacity="0">
+            <circle r="150" fill="none" stroke="#ffb547" stroke-width="5" />
+          </g>
+          <g id="wr-glow" opacity="0">
+            <circle r="150" fill="none" stroke="#5ce1e6" stroke-width="14" filter="url(#glowF)" />
+            <circle r="150" fill="none" stroke="#b9f6f8" stroke-width="5" />
+          </g>
+        </g>
+      </g>
+    </svg>
+    <div id="wr-big" class="clip" data-start="4.6" data-duration="2.5">15°</div>
+    <div id="wr-big-sub" class="clip" data-start="4.6" data-duration="2.5">JAW TILT</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const O = { svgOrigin: "0 0" };
+
+    // initial state (seek-safe)
+    gsap.set("#wr-rot", { ...O, rotation: 30, scaleY: 1 });
+    gsap.set("#wr-lift", { ...O, scale: 1 });
+    gsap.set("#wr-nutrot", { ...O, rotation: 0 });
+    gsap.set("#wr-nutlift", { ...O, scale: 1 });
+
+    // S1 hero push-in + pulse
+    tl.fromTo("#wr-cam", { svgOrigin: "450 780", scale: 0.92 }, { svgOrigin: "450 780", scale: 1, duration: 2.3, ease: "power1.inOut" }, 0);
+    tl.fromTo("#wr-pulse", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.5);
+    tl.fromTo("#wr-pulse", { ...O, scale: 0.85 }, { ...O, scale: 1.12, duration: 1.1, ease: "power2.out" }, 0.5);
+    tl.to("#wr-pulse", { opacity: 0, duration: 0.4 }, 1.3);
+
+    // S2 not a mistake: straight line vs jaw line, wiggle
+    tl.to("#wr-axis", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out", autoRound: false }, 2.4);
+    tl.to("#wr-jaw", { strokeDashoffset: 0, duration: 0.5, ease: "power2.out", autoRound: false }, 3.0);
+    tl.to("#wr-rot", { ...O, rotation: 32.5, duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.6);
+
+    // S3 15 degrees
+    tl.to("#wr-arc", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out", autoRound: false }, 4.5);
+    tl.fromTo("#wr-big", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 4.6);
+    tl.fromTo("#wr-big-sub", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 4.75);
+    tl.to(["#wr-axis", "#wr-jaw", "#wr-arc"], { opacity: 0, duration: 0.3 }, 6.7);
+    tl.to(["#wr-big", "#wr-big-sub"], { opacity: 0, duration: 0.3 }, 6.7);
+
+    // S4 engine walls + nut appears
+    tl.fromTo("#wr-cam", { svgOrigin: "450 780", scale: 1 }, { svgOrigin: "450 780", scale: 0.86, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 7.0);
+    tl.to("#wr-nutlift", { opacity: 1, duration: 0.3 }, 7.0);
+    tl.to("#wr-bolt", { opacity: 1, duration: 0.3 }, 7.0);
+    tl.to("#wr-walls", { opacity: 1, duration: 0.6 }, 7.6);
+    // demonstrate the swing room
+    tl.to("#wr-rot", { ...O, rotation: 57, duration: 0.7, ease: "power2.inOut" }, 9.2);
+    tl.to("#wr-rot", { ...O, rotation: 30, duration: 0.6, ease: "power2.inOut" }, 10.1);
+
+    // S5 turn the nut, then flip
+    tl.to("#wr-rot", { ...O, rotation: 60, duration: 0.6, ease: "power2.inOut" }, 11.3);
+    tl.to("#wr-nutrot", { ...O, rotation: 30, duration: 0.6, ease: "power2.inOut" }, 11.3);
+    tl.to("#wr-lift", { ...O, scale: 1.1, duration: 0.3, ease: "power2.out" }, 12.3);
+    tl.to("#wr-rot", { ...O, rotation: 30, scaleY: -1, duration: 0.8, ease: "power2.inOut" }, 12.5);
+    tl.to("#wr-lift", { ...O, scale: 1, duration: 0.18, ease: "power3.in" }, 13.75);
+
+    // S6 ghost of the old head angle
+    tl.to("#wr-ghost", { opacity: 0.85, duration: 0.4 }, 14.4);
+    tl.to("#wr-ghost", { opacity: 0, duration: 0.4 }, 17.0);
+
+    // S7 turn, flip x3, then the nut comes loose
+    let nut = 30, sy = -1;
+    for (let k = 0; k < 3; k++) {
+      const t0 = 17.8 + k * 1.1;
+      nut += 30; sy = -sy;
+      tl.to("#wr-rot", { ...O, rotation: 60, duration: 0.35, ease: "power2.inOut" }, t0);
+      tl.to("#wr-nutrot", { ...O, rotation: nut, duration: 0.35, ease: "power2.inOut" }, t0);
+      tl.to("#wr-lift", { ...O, scale: 1.1, duration: 0.12, ease: "power2.out" }, t0 + 0.4);
+      tl.to("#wr-rot", { ...O, rotation: 30, scaleY: sy, duration: 0.4, ease: "power2.inOut" }, t0 + 0.55);
+      tl.to("#wr-lift", { ...O, scale: 1, duration: 0.1, ease: "power3.in" }, t0 + 0.97);
+    }
+    tl.to("#wr-nutlift", { ...O, scale: 1.35, duration: 0.6, ease: "power2.out" }, 21.6);
+    tl.to("#wr-nutlift", { opacity: 0, duration: 0.45 }, 21.85);
+
+    // S8 crooked on purpose
+    tl.to("#wr-walls", { opacity: 0, duration: 0.5 }, 22.3);
+    tl.to("#wr-cam", { svgOrigin: "450 780", scale: 1, duration: 0.8, ease: "power2.inOut" }, 22.3);
+    tl.fromTo("#wr-glow", { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, 22.6);
+    tl.fromTo("#wr-glow", { ...O, scale: 0.7 }, { ...O, scale: 1, duration: 0.6, ease: "back.out(2)", immediateRender: false }, 22.6);
+
+    // back to the first frame for the loop
+    tl.to("#wr-glow", { opacity: 0, duration: 0.4 }, 23.9);
+    tl.to("#wr-bolt", { opacity: 0, duration: 0.4 }, 23.9);
+    tl.to("#wr-cam", { svgOrigin: "450 780", scale: 0.92, duration: 0.9, ease: "power2.inOut" }, 24.0);
+
+    window.__timelines["wrench"] = tl;
+  </script>
+</template>

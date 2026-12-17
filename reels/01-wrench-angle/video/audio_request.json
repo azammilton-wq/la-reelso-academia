@@ -1,0 +1,17 @@
+{
+  "provider": "kokoro",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "speed": 1.0,
+  "lines": [
+    {"id":"l1","text":"Why is the head of a wrench crooked?"},
+    {"id":"l2","text":"It's not a factory mistake."},
+    {"id":"l3","text":"It's tilted exactly fifteen degrees."},
+    {"id":"l4","text":"Behind an engine, you might only have room to swing it this far."},
+    {"id":"l5","text":"Turn the nut. Then flip the wrench over."},
+    {"id":"l6","text":"Now the head tilts the other way, and it grabs the nut again."},
+    {"id":"l7","text":"Turn. Flip. Turn. Flip. A bolt comes loose with almost no room."},
+    {"id":"l8","text":"Crooked on purpose."}
+  ],
+  "bgm": {"mode":"none"}
+}

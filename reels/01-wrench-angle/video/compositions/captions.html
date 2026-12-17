@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .cap {
+      position: absolute; left: 150px; width: 720px; top: 1075px; height: 170px;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      font-family: "Poppins", sans-serif; font-weight: 700; font-size: 60px; line-height: 1.12;
+      color: #ffffff; text-shadow: 0 4px 18px rgba(0,0,0,0.8);
+    }
+    .cap.hook { font-size: 64px; }
+    .cap-in { display: inline-block; padding: 10px 26px 14px; border-radius: 22px; background: rgba(7, 11, 20, 0.62); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-hook-a" data-layout-allow-occlusion class="clip cap hook" data-start="0" data-duration="2.3"><span class="cap-in">Why is the head of a <span style="color:#ffb547">wrench</span> crooked?</span></div>
+    <div id="cap-l2-0" data-layout-allow-occlusion class="clip cap" data-start="2.47" data-duration="0.72"><span class="cap-in">It's <span style="color:#ff5a5a">not</span> a</span></div>
+    <div id="cap-l2-1" data-layout-allow-occlusion class="clip cap" data-start="3.19" data-duration="1.26"><span class="cap-in">factory <span style="color:#ff5a5a">mistake.</span></span></div>
+    <div id="cap-l3-0" data-layout-allow-occlusion class="clip cap" data-start="4.57" data-duration="1.16"><span class="cap-in">It's tilted exactly</span></div>
+    <div id="cap-l3-1" data-layout-allow-occlusion class="clip cap" data-start="5.73" data-duration="1.23"><span class="cap-in"><span style="color:#5ce1e6">fifteen</span> degrees.</span></div>
+    <div id="cap-l4-0" data-layout-allow-occlusion class="clip cap" data-start="7.12" data-duration="1.05"><span class="cap-in">Behind an <span style="color:#ffb547">engine,</span></span></div>
+    <div id="cap-l4-1" data-layout-allow-occlusion class="clip cap" data-start="8.17" data-duration="1.14"><span class="cap-in">you might only have</span></div>
+    <div id="cap-l4-2" data-layout-allow-occlusion class="clip cap" data-start="9.31" data-duration="1.0"><span class="cap-in">room to swing it</span></div>
+    <div id="cap-l4-3" data-layout-allow-occlusion class="clip cap" data-start="10.31" data-duration="0.87"><span class="cap-in"><span style="color:#ffb547">this far.</span></span></div>
+    <div id="cap-l5-0" data-layout-allow-occlusion class="clip cap" data-start="11.32" data-duration="0.82"><span class="cap-in">Turn the <span style="color:#5ce1e6">nut.</span></span></div>
+    <div id="cap-l5-1" data-layout-allow-occlusion class="clip cap" data-start="12.14" data-duration="1.68"><span class="cap-in">Then <span style="color:#5ce1e6">flip</span> the wrench over.</span></div>
+    <div id="cap-l6-0" data-layout-allow-occlusion class="clip cap" data-start="14.02" data-duration="1.04"><span class="cap-in">Now the head tilts</span></div>
+    <div id="cap-l6-1" data-layout-allow-occlusion class="clip cap" data-start="15.06" data-duration="0.85"><span class="cap-in">the <span style="color:#5ce1e6">other way,</span></span></div>
+    <div id="cap-l6-2" data-layout-allow-occlusion class="clip cap" data-start="15.92" data-duration="0.76"><span class="cap-in">and it <span style="color:#5ce1e6">grabs</span></span></div>
+    <div id="cap-l6-3" data-layout-allow-occlusion class="clip cap" data-start="16.68" data-duration="1.07"><span class="cap-in">the nut again.</span></div>
+    <div id="cap-l7-0" data-layout-allow-occlusion class="clip cap" data-start="17.8" data-duration="0.55"><span class="cap-in"><span style="color:#ffb547">Turn.</span></span></div>
+    <div id="cap-l7-1" data-layout-allow-occlusion class="clip cap" data-start="18.35" data-duration="0.55"><span class="cap-in"><span style="color:#ffb547">Flip.</span></span></div>
+    <div id="cap-l7-2" data-layout-allow-occlusion class="clip cap" data-start="18.9" data-duration="0.55"><span class="cap-in"><span style="color:#ffb547">Turn.</span></span></div>
+    <div id="cap-l7-3" data-layout-allow-occlusion class="clip cap" data-start="19.45" data-duration="0.55"><span class="cap-in"><span style="color:#ffb547">Flip.</span></span></div>
+    <div id="cap-l7-4" data-layout-allow-occlusion class="clip cap" data-start="20.0" data-duration="1.15"><span class="cap-in">A bolt comes <span style="color:#ffb547">loose</span></span></div>
+    <div id="cap-l7-5" data-layout-allow-occlusion class="clip cap" data-start="21.15" data-duration="1.3"><span class="cap-in">with almost <span style="color:#ffb547">no room.</span></span></div>
+    <div id="cap-l8-0" data-layout-allow-occlusion class="clip cap" data-start="22.62" data-duration="1.3"><span class="cap-in"><span style="color:#5ce1e6">Crooked</span> on purpose.</span></div>
+    <div id="cap-hook-b" data-layout-allow-occlusion class="clip cap hook" data-start="24.0" data-duration="1.0"><span class="cap-in">Why is the head of a <span style="color:#ffb547">wrench</span> crooked?</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap-l2-0 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 2.47);
+    tl.fromTo("#cap-l2-1 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 3.19);
+    tl.fromTo("#cap-l3-0 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 4.57);
+    tl.fromTo("#cap-l3-1 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 5.73);
+    tl.fromTo("#cap-l4-0 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 7.12);
+    tl.fromTo("#cap-l4-1 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 8.17);
+    tl.fromTo("#cap-l4-2 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 9.31);
+    tl.fromTo("#cap-l4-3 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 10.31);
+    tl.fromTo("#cap-l5-0 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 11.32);
+    tl.fromTo("#cap-l5-1 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 12.14);
+    tl.fromTo("#cap-l6-0 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 14.02);
+    tl.fromTo("#cap-l6-1 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 15.06);
+    tl.fromTo("#cap-l6-2 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 15.92);
+    tl.fromTo("#cap-l6-3 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 16.68);
+    tl.fromTo("#cap-l7-0 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 17.8);
+    tl.fromTo("#cap-l7-1 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 18.35);
+    tl.fromTo("#cap-l7-2 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 18.9);
+    tl.fromTo("#cap-l7-3 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 19.45);
+    tl.fromTo("#cap-l7-4 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 20.0);
+    tl.fromTo("#cap-l7-5 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 21.15);
+    tl.fromTo("#cap-l8-0 .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 22.62);
+    tl.fromTo("#cap-hook-b .cap-in", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 24.0);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
