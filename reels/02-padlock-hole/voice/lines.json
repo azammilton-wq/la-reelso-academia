@@ -1,0 +1,62 @@
+[
+ {
+  "id": "v01",
+  "text": "Flip a padlock over. See that tiny hole?",
+  "voice": "am_michael",
+  "speed": 0.88
+ },
+ {
+  "id": "v02",
+  "text": "It's not a second keyhole.",
+  "voice": "am_michael",
+  "speed": 0.88
+ },
+ {
+  "id": "v03",
+  "text": "Every time it rains, water sneaks in through the top.",
+  "voice": "am_michael",
+  "speed": 0.9
+ },
+ {
+  "id": "v04",
+  "text": "Inside, it sits on these little spring pins.",
+  "voice": "am_michael",
+  "speed": 0.88
+ },
+ {
+  "id": "v05",
+  "text": "The pins rust. And in winter, the water freezes solid.",
+  "voice": "am_michael",
+  "speed": 0.88
+ },
+ {
+  "id": "v06",
+  "text": "Now the key won't turn.",
+  "voice": "am_michael",
+  "speed": 0.85
+ },
+ {
+  "id": "v07",
+  "text": "So that hole is a drain.",
+  "voice": "am_michael",
+  "speed": 0.82
+ },
+ {
+  "id": "v08",
+  "text": "Water runs straight through, and drips out the bottom.",
+  "voice": "am_michael",
+  "speed": 0.9
+ },
+ {
+  "id": "v09",
+  "text": "If a lock gets stiff, oil the keyhole. Not the drain.",
+  "voice": "am_michael",
+  "speed": 0.9
+ },
+ {
+  "id": "v10",
+  "text": "Tiny hole. Big job.",
+  "voice": "am_michael",
+  "speed": 0.8
+ }
+]

@@ -1,0 +1,20 @@
+Tiny Hole, Big Job: why padlocks have a hole in the bottom. Reel #2, Tablet Sketch Explainer style.
+
+No AI images, no stock footage, no outside pictures. The paper, pencil lines, colour blocks, stylus and every object
+are drawn by the code in this folder.
+
+FONTS (SIL Open Font License 1.1, licence text in fonts/OFL-caveat.txt)
+- Caveat, The Caveat Project Authors, https://github.com/googlefonts/caveat
+  Bold (700) and Medium (500) static instances cut from the variable font with fontTools.
+
+VOICE
+- Kokoro TTS (kokoro-onnx, Apache-2.0; weights hexgrad/Kokoro-82M, Apache-2.0), voice am_michael,
+  generated locally from voice/lines.json.
+
+MUSIC SAMPLES (played by the library's sampler)
+- guitar_nylon, world_perc (egg shaker), kalimba: FreePats project (freepats.zenvoid.org), CC0 1.0
+- jazz_bass: Karoryfer Samples / sfzinstruments, CC0 1.0
+Pencil, colouring, gesture, rain, redraw and drip sounds are synthesised in mix.py.
+
+FACTS
+- See FACTS.md.
