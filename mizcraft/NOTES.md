@@ -75,6 +75,14 @@ Goal: one local engine for scraping and data analysis that runs on your own mach
 | 19 | Export | **Claude picks the format with a flag:** `--json`, `--csv`, `--md`, or any custom `--xyz` exporter (a pluggable exporter registry) |
 | 20 | Apify compatibility | **Yes.** Existing Apify actors run locally, as their own niche feature |
 
+### Tool 2: C2Render Engine (turns code into video)
+Problem: HeyGen/HyperFrames and Lemo-Opuscar render by running many headless Chromium workers. That pushes the hardware hard, runs out of memory often (we hit about 20 MB per frame of leaked memory on the padlock reel and had to render in chunks), and exports slowly.
+Goal: a new, much lighter rendering engine that doesn't use headless Chromium and exports very fast.
+- Q&A: 20 questions asked on 18 Dec 2026. Answers go below.
+
+#### C2Render answers
+_(pending)_
+
 #### Cerium: points to settle before building
 - **WebView as the scraping browser (3, 9, 11):** on Windows, WebView2 is Chromium-based and exposes CDP when started with remote debugging. Playwright, Crawl4AI and Crawlee can connect to it with `connectOverCDP`, so one engine serves the scrapers and also shows live in the chat panel. Instaloader and yt-dlp don't use a browser (plain HTTP), but they can reuse its cookies. Needs a quick spike to prove that Crawl4AI and Crawlee attach cleanly to a WebView2 instance.
 - **Built-in proxies (12):** you can't ship working proxies, and free public proxy lists are slow and can read or alter your traffic. Plan:
