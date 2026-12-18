@@ -33,4 +33,22 @@ Status: **discovery**. The user explains the whole idea first. Nothing gets buil
 
 ## Walkthrough notes from the user
 
-_(to fill in as the user explains)_
+### App-wide
+- Built-in tools and skills come bundled with the app.
+- About 3–4 custom tools.
+- Every skill we've used so far gets bundled (reel research, hooks, captions, HyperFrames, Lemo-Opuscar styles, humanizer, and so on).
+
+### Tool 1: Cerium (a local Apify replacement, in Rust)
+Goal: one local engine for scraping and data analysis that runs on your own machine, with no Docker.
+- **Control plane:** Rust, using Axum (HTTP API) and SQLite (jobs, results, sessions).
+- **Extraction sidecars:**
+  - **Crawl4AI:** web pages turned into clean, LLM-ready Markdown
+  - **Crawlee:** custom scraping scripts in Node or Bun
+  - **yt-dlp:** YouTube transcripts and metadata
+  - **Instaloader / Playwright:** Instagram
+- **Shared:** one embedded Chromium for all of them, with cookie and session management built in, plus proxy rotation.
+- **Sources:** websites, YouTube, Instagram, and other platforms. It scrapes the data, structures it, and analyses it, all from one portable tool.
+- Q&A: 20 questions asked on 18 Dec 2026. Answers go below.
+
+#### Cerium answers
+_(pending)_
