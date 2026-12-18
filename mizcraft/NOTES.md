@@ -50,5 +50,37 @@ Goal: one local engine for scraping and data analysis that runs on your own mach
 - **Sources:** websites, YouTube, Instagram, and other platforms. It scrapes the data, structures it, and analyses it, all from one portable tool.
 - Q&A: 20 questions asked on 18 Dec 2026. Answers go below.
 
-#### Cerium answers
-_(pending)_
+#### Cerium answers (18 Dec 2026)
+
+| # | Topic | Decision |
+|---|---|---|
+| 1 | Python | Bundle a portable Python (for Crawl4AI, yt-dlp, Instaloader) |
+| 2 | JS runtime | Bun, one runtime shared by Crawlee and the Agent SDK sidecar |
+| 3 | Browser | **No separate Chromium.** Use the system WebView that Tauri already uses (WebView2 on Windows), which is lighter and faster |
+| 4 | Lifecycle | Starts with Mizcraft, plus a standalone CLI mode |
+| 5 | API reach | Localhost only, with a token |
+| 6 | Agent access | Both: an MCP server for Claude, REST for scripts |
+| 7 | Jobs | One-off scrape, batch list, scheduled re-scrape |
+| 8 | Storage | Keep forever by default, with a manual clean-up button |
+| 9 | Sessions | **Multiple WebViews**, one per platform account or profile |
+| 10 | Login | Log in once inside Cerium; the session is stored |
+| 11 | Visibility | **The browsing shows inside the app's chat window**, so you watch Claude use the web live. It never opens an outside Chrome |
+| 12 | Proxies | **Ship with proxy rotation built in.** None are ready yet |
+| 13 | Rate limits | Yes, with a slow, human-paced mode (random delays, backoff on errors, per-site limits) |
+| 14 | Instagram | Public data first. **A burner account is required** for the full-quality work |
+| 15 | Instagram data | Everything Instaloader can do: profiles, posts, reels, stories, highlights, comments, hashtags, followers, tagged posts, metadata, media |
+| 16 | YouTube | Transcripts, metadata **and video file downloads** |
+| 17 | Web | Single pages and whole-site crawls, choosing depth adaptively |
+| 18 | Analysis | Rankings, engagement normalised by followers, trends, and Claude summaries |
+| 19 | Export | **Claude picks the format with a flag:** `--json`, `--csv`, `--md`, or any custom `--xyz` exporter (a pluggable exporter registry) |
+| 20 | Apify compatibility | **Yes.** Existing Apify actors run locally, as their own niche feature |
+
+#### Cerium: points to settle before building
+- **WebView as the scraping browser (3, 9, 11):** on Windows, WebView2 is Chromium-based and exposes CDP when started with remote debugging. Playwright, Crawl4AI and Crawlee can connect to it with `connectOverCDP`, so one engine serves the scrapers and also shows live in the chat panel. Instaloader and yt-dlp don't use a browser (plain HTTP), but they can reuse its cookies. Needs a quick spike to prove that Crawl4AI and Crawlee attach cleanly to a WebView2 instance.
+- **Built-in proxies (12):** you can't ship working proxies, and free public proxy lists are slow and can read or alter your traffic. Plan:
+  1. A rotation engine with health checks, built in.
+  2. Plug-in slots for paid providers and for your own lists.
+  3. An optional free-list fetcher, off by default, with a clear warning.
+- **Instagram (14, 15):** logged-in scraping breaks Instagram's rules. Keep it on the burner account only, never your main account, and use the slow mode.
+- **Video downloads (16):** fine for research and reference. The @zylqorx audit showed that re-uploading other people's clips kills reach, so the output pipeline should use footage only as reference.
+- **Apify compatibility (20):** Apify actors run locally against the Apify storage API (datasets, key-value stores, request queues) and `APIFY_*` env vars. Cerium would serve a compatible local API so the `apify` SDK writes to Cerium's SQLite. Scope: JS and Python actors that use the open-source SDK. Actors that depend on Apify's paid cloud features stay out of scope.
