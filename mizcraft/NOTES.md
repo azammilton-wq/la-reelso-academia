@@ -80,6 +80,29 @@ Problem: HeyGen/HyperFrames and Lemo-Opuscar render by running many headless Chr
 Goal: a new, much lighter rendering engine that doesn't use headless Chromium and exports very fast.
 - Q&A: 20 questions asked on 18 Dec 2026. Answers go below.
 
+#### Prior art (checked 18 Dec 2026; speed claims are the authors' own, not verified)
+| Project | What it is | Notes |
+|---|---|---|
+| fframes | Rust; each frame is an SVG tree drawn by Skia on the GPU, with FFmpeg linked in | Claims 30× faster than Remotion. Gives up HTML/CSS. Most mature of the Rust options |
+| fullgpu-render | NVDEC → wgpu → NVENC, keeps a Remotion-style API | Claims 23× faster. NVIDIA only |
+| ONDA | Rust, GPU, no browser, React-style authoring | Source-available, not open source |
+| raea | React/TS rendered through Rust + Bevy on the GPU | Commercial (revid.ai) |
+| rust-motion / rustmotion | Pure-Rust rasteriser with optional wgpu, pipes to FFmpeg, aimed at AI agents | Young |
+| motion-canvas-rs | Motion Canvas ideas on vello + Typst, FFmpeg out | Early (0.2.x) |
+| vox-engine | CPU, tiny-skia, parallel frames → FFmpeg | Alpha 0.1 |
+| Takumi | Rust JSX/HTML-subset → image, supports CSS keyframes | Built for images and GIFs, video via FFmpeg |
+| vello / velato | GPU 2D renderer / Lottie on vello (Linebender) | Building blocks, alpha |
+| FFCreator / editly | Node + FFmpeg + headless-gl | Slideshow-level, no browser |
+
+**What C2Render would add that none of these has together:**
+- Windows-first, with NVENC/AMF/QSV picked automatically
+- Driven by Claude over MCP
+- Audio mixing and −14 LUFS mastering built in
+- Our Lemo-style canvas looks ported
+- A live preview that matches the export exactly
+
+**Next step:** benchmark fframes, rustmotion and motion-canvas-rs on a padlock-style scene before deciding to build or fork.
+
 #### C2Render answers
 _(pending)_
 
