@@ -58,7 +58,7 @@ function eye(cx, cy, r, px, py, { lid = 0, skin = null, pr = 11 } = {}) {
     trace(boil(ell(cx, cy, r, r * 1.08))); X.lineWidth = 8; X.strokeStyle = INK; X.stroke();
   }
 }
-function bands(cols) { const h = 1080 / cols.length; cols.forEach((c, i) => { X.fillStyle = c; X.fillRect(0, i * h, 1080, h + 1); }); }
+var bands = function (cols) { const h = 1080 / cols.length; cols.forEach((c, i) => { X.fillStyle = c; X.fillRect(0, i * h, 1080, h + 1); }); }
 function sparkle(cx, cy, r, col) { const p = []; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r * 0.28 : r; p.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); } shape(p, col, { lw: 6 }); }
 function word(t, x, y, size, fill, { lw = 22, rot = 0, align = 'center' } = {}) {
   X.save(); X.translate(x, y); X.rotate(rot); X.font = `${size}px Baloo`; X.textAlign = align; X.textBaseline = 'middle';
@@ -136,6 +136,11 @@ const LOGOS = {
   },
 };
 
+LOGOS.wordmark_pfp = () => {   // the wordmark shrunk to fit Instagram's circle crop
+  bands(['#ffe14d', '#ffd23a', '#ffc327']);
+  X.save(); X.translate(540, 560); X.scale(0.8, 0.8); X.translate(-540, -560);
+  const bandsOrig = bands; bands = () => {}; LOGOS.wordmark(); bands = bandsOrig; X.restore();
+};
 window.draw = (name) => { SEED = 1; X.clearRect(0, 0, 1080, 1080); LOGOS[name](); grain(); return true; };
 window.NAMES = Object.keys(LOGOS);
 window.READY = document.fonts.load('100px Baloo').then(() => true);
