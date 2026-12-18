@@ -103,8 +103,10 @@ Goal: a new, much lighter rendering engine that doesn't use headless Chromium an
 
 **Next step:** benchmark fframes, rustmotion and motion-canvas-rs on a padlock-style scene before deciding to build or fork.
 
-#### C2Render answers
-_(pending)_
+#### C2Render status: **parked (18 Dec 2026)**
+For now, Mizcraft uses the existing engines: HyperFrames and the Lemo-Opuscar page renderer.
+- Carry over the fixes from the padlock reel: render in chunks with a fresh browser every 120 frames, and limit the number of workers.
+- Come back to C2Render later, starting with the benchmark above. The 20 questions are still open.
 
 #### Cerium: points to settle before building
 - **WebView as the scraping browser (3, 9, 11):** on Windows, WebView2 is Chromium-based and exposes CDP when started with remote debugging. Playwright, Crawl4AI and Crawlee can connect to it with `connectOverCDP`, so one engine serves the scrapers and also shows live in the chat panel. Instaloader and yt-dlp don't use a browser (plain HTTP), but they can reuse its cookies. Needs a quick spike to prove that Crawl4AI and Crawlee attach cleanly to a WebView2 instance.
