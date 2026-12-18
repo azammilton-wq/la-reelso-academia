@@ -108,6 +108,19 @@ For now, Mizcraft uses the existing engines: HyperFrames and the Lemo-Opuscar pa
 - Carry over the fixes from the padlock reel: render in chunks with a fresh browser every 120 frames, and limit the number of workers.
 - Come back to C2Render later, starting with the benchmark above. The 20 questions are still open.
 
+### Next tools (proposed 18 Dec 2026, in order)
+1. **QA Critic:** checks every render automatically (picture, text, audio and facts)
+2. **Voice & Sound Studio:** several voice engines, voice cloning, licensed music and SFX library, ducking and mastering
+3. **Pulse:** tracks posted reels and feeds what worked into the next script
+
+### Tool 3: QA Critic
+Why: on reels #1 and #2 every one of these problems was caught by hand: cropped titles, labels off screen, labels colliding, a "silence" that was louder than the speech, text that wasn't on screen long enough to read, and a wrong fact (the oil tip).
+Goal: an automatic check after every render that finds these problems and fixes them, or flags them, before the user sees the video.
+- Q&A: 20 questions asked on 18 Dec 2026. Answers go below.
+
+#### QA Critic answers
+_(pending)_
+
 #### Cerium: points to settle before building
 - **WebView as the scraping browser (3, 9, 11):** on Windows, WebView2 is Chromium-based and exposes CDP when started with remote debugging. Playwright, Crawl4AI and Crawlee can connect to it with `connectOverCDP`, so one engine serves the scrapers and also shows live in the chat panel. Instaloader and yt-dlp don't use a browser (plain HTTP), but they can reuse its cookies. Needs a quick spike to prove that Crawl4AI and Crawlee attach cleanly to a WebView2 instance.
 - **Built-in proxies (12):** you can't ship working proxies, and free public proxy lists are slow and can read or alter your traffic. Plan:
