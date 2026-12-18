@@ -3,21 +3,24 @@
 **Decided 18 Dec 2026.**
 
 ## Niche
-Animated story explainers about the hidden systems and science in everyday life.
-- **Formula:** a sneaky act, then it escalates, then a twist, then the real-world reveal ("You see, in real life…"). See `reels/00-research/ricks_clips01.md`.
-- **Topics:**
-  - everyday objects (a padlock hole, a gas-pump nozzle, ATMs, airplane windows)
-  - cons and loopholes, and how systems catch them
-  - "that's how X was invented"
+**Random real-world stories as animated cartoons.** Fun, "what the f…" stories picked for views, reach and engagement (updated 18 Dec 2026).
+- **Formula:** a sneaky act or a strange situation, then it escalates, then a twist, then the real-world reveal ("You see, in real life…"). See `reels/00-research/ricks_clips01.md`.
+- **Topics:** anything real and surprising:
+  - cons and loopholes
+  - weird laws
+  - strange jobs
+  - how things got invented
+  - the hidden science in everyday things
 - 45–60 s. One narrator, fast and casual, talking to the viewer as "you". One bold word on screen at a time. A new shot every 2–3 s.
-- **Our own original characters and style.** Never copy another creator's art, characters or rooms.
+- **Look:** sci-fi sitcom toon style (Lemo-Opuscar `scifi-toon`): thick wobbly outlines, flat colour, big white eyes with tiny pupils. Our own original characters. Never copy another creator's or show's art, characters or rooms.
+- **Brand:** logo candidates in `brand/logo/` (made with `brand/logo.html`).
 
 ## Profile (to update)
-- **Name field:** `ZYLQOR | Hidden Stories of Everyday Things`
+- **Name field:** `ZYLQOR | Real Stories, Cartoon Style`
 - **Bio:**
   ```
-  Every everyday thing has a secret 🔍
-  Short animated stories, real science
+  Real stories you won't believe 🤯
+  Animated in 60 seconds
   New story every day 👇
   ```
 - Archive the old reposts (GTA, TJR, Foltyn, KreekCraft, Galaxy Fold) so the grid shows one topic.

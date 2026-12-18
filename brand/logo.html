@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Baloo; src: url(fonts/Baloo2-ExtraBold.ttf); }
+body { margin: 0; background: #222; }
+canvas { display: block; }
+</style></head>
+<body><canvas id="c" width="1080" height="1080"></canvas>
+<script>
+// ZYLQOR logo candidates in a sci-fi sitcom toon style: thick boiling outline, flat fills,
+// hard-edged shadow shapes, big white eyes with tiny pupils. All original designs.
+const C = document.getElementById('c'), X = C.getContext('2d');
+const INK = '#241a2e';
+let SEED = 1;
+const nz = (t, s) => Math.sin(t * 1.7 + s) * 0.5 + Math.sin(t * 3.1 + s * 2.3) * 0.3 + Math.sin(t * 5.3 + s * 0.7) * 0.2;
+
+function resample(p, closed, step = 7) {
+  const pts = closed ? p.concat([p[0]]) : p, out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], L = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(L / step));
+    for (let k = 0; k < n; k++) out.push([x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n]);
+  }
+  if (!closed) out.push(pts[pts.length - 1]);
+  return out;
+}
+function boil(p, closed = true, amp = 1.8) {
+  const r = resample(p, closed), s = SEED++ * 1.37, n = r.length;
+  return r.map(([x, y], i) => {
+    const a = r[(i - 1 + n) % n], b = r[(i + 1) % n];
+    let tx = b[0] - a[0], ty = b[1] - a[1]; const l = Math.hypot(tx, ty) || 1;
+    const d = nz(i * 0.12, s) * amp; return [x - ty / l * d, y + tx / l * d];
+  });
+}
+function trace(p, closed = true) { X.beginPath(); p.forEach(([x, y], i) => i ? X.lineTo(x, y) : X.moveTo(x, y)); if (closed) X.closePath(); }
+// a filled shape with a hard shadow (shape shifted toward the light and clipped) and a thick ink outline
+function shape(p, fill, { shade, sx = -16, sy = -16, lw = 9, line = true } = {}) {
+  const q = boil(p);
+  X.save(); trace(q); X.fillStyle = shade || fill; X.fill();
+  if (shade) { X.clip(); X.translate(sx, sy); trace(q); X.fillStyle = fill; X.fill(); }
+  X.restore();
+  if (line) { trace(q); X.lineWidth = lw; X.strokeStyle = INK; X.lineJoin = X.lineCap = 'round'; X.stroke(); }
+}
+function line(p, lw = 9, col = INK) { const q = boil(p, false, 1.2); trace(q, false); X.lineWidth = lw; X.strokeStyle = col; X.lineJoin = X.lineCap = 'round'; X.stroke(); }
+const ell = (cx, cy, rx, ry, a0 = 0, a1 = Math.PI * 2, n = 64, rot = 0) => Array.from({ length: n }, (_, i) => {
+  const a = a0 + (a1 - a0) * i / (n - (a1 - a0 >= Math.PI * 2 - 1e-6 ? 0 : 1)), x = Math.cos(a) * rx, y = Math.sin(a) * ry;
+  return [cx + x * Math.cos(rot) - y * Math.sin(rot), cy + x * Math.sin(rot) + y * Math.cos(rot)];
+});
+const rrect = (x0, y0, x1, y1, r) => { const p = []; const arc = (cx, cy, a) => { for (let i = 0; i <= 8; i++) { const t = a + Math.PI / 2 * i / 8; p.push([cx + Math.cos(t) * r, cy + Math.sin(t) * r]); } };
+  arc(x1 - r, y0 + r, -Math.PI / 2); arc(x1 - r, y1 - r, 0); arc(x0 + r, y1 - r, Math.PI / 2); arc(x0 + r, y0 + r, Math.PI); return p; };
+// an eye: white ball, tiny pupil, optional heavy lid in the skin colour
+function eye(cx, cy, r, px, py, { lid = 0, skin = null, pr = 11 } = {}) {
+  shape(ell(cx, cy, r, r * 1.08), '#fffdf7', { lw: 8 });
+  X.beginPath(); X.arc(cx + px, cy + py, pr, 0, Math.PI * 2); X.fillStyle = INK; X.fill();
+  if (lid > 0 && skin) {
+    const yl = cy - r * 1.08 + lid * 2 * r * 1.08;
+    X.save(); trace(ell(cx, cy, r, r * 1.08)); X.clip(); X.fillStyle = skin; X.fillRect(cx - r - 5, cy - r * 1.2, 2 * r + 10, yl - (cy - r * 1.2)); X.restore();
+    line([[cx - r * 0.95, yl], [cx + r * 0.95, yl + 2]], 8);
+    trace(boil(ell(cx, cy, r, r * 1.08))); X.lineWidth = 8; X.strokeStyle = INK; X.stroke();
+  }
+}
+function bands(cols) { const h = 1080 / cols.length; cols.forEach((c, i) => { X.fillStyle = c; X.fillRect(0, i * h, 1080, h + 1); }); }
+function sparkle(cx, cy, r, col) { const p = []; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r * 0.28 : r; p.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); } shape(p, col, { lw: 6 }); }
+function word(t, x, y, size, fill, { lw = 22, rot = 0, align = 'center' } = {}) {
+  X.save(); X.translate(x, y); X.rotate(rot); X.font = `${size}px Baloo`; X.textAlign = align; X.textBaseline = 'middle';
+  X.lineJoin = 'round'; X.lineWidth = lw; X.strokeStyle = INK; X.strokeText(t, 0, 0); X.fillStyle = fill; X.fillText(t, 0, 0); X.restore();
+}
+function grain() { const d = X.getImageData(0, 0, 1080, 1080), a = d.data; let s = 7; for (let i = 0; i < a.length; i += 4) { s = (s * 16807) % 2147483647; const g = (s / 2147483647 - 0.5) * 10; a[i] += g; a[i + 1] += g; a[i + 2] += g; } X.putImageData(d, 0, 0); }
+
+const LOGOS = {
+  // 1 · ZYL: the deadpan mascot. Bean head, one heavy lid, side-eye, small "o" mouth. The channel's face.
+  zyl() {
+    bands(['#ff9f43', '#ff8a2a', '#f47a1c']);
+    sparkle(220, 250, 46, '#ffe066'); sparkle(880, 820, 34, '#ffe066');
+    shape(ell(262, 640, 52, 64), '#8fd3c7', { shade: '#5fae9f' });                                                          // ear, behind the head
+    shape(ell(540, 610, 300, 330, 0, Math.PI * 2, 90), '#8fd3c7', { shade: '#5fae9f', sx: -26, sy: -22 });           // head
+    eye(480, 540, 108, 46, 10, { lid: 0.42, skin: '#8fd3c7', pr: 13 });
+    eye(670, 545, 100, 44, 12, { pr: 13 });
+    line([[380, 400], [470, 372], [560, 402]], 12);                                                                        // flat brow
+    line([[610, 392], [680, 345], [760, 360]], 12);                                                                        // raised brow
+    shape(ell(600, 760, 36, 30), '#4a1f3a', { lw: 8 });                                                                    // "o" mouth
+    shape(ell(600, 772, 20, 10), '#f26d7d', { line: false });
+  },
+  // 2 · Z-BUDDY: the letter Z as a character. Eyes on the top bar, a grin in the diagonal.
+  zmono() {
+    bands(['#7b5cff', '#6a48f2', '#5a38e0']);
+    sparkle(860, 240, 52, '#ffd84d'); sparkle(230, 840, 36, '#ffd84d');
+    const Z = [[260, 270], [820, 270], [820, 400], [480, 760], [830, 760], [830, 880], [250, 880], [250, 750], [590, 400], [260, 400]];
+    shape(Z, '#ffd84d', { shade: '#f0a92a', sx: -20, sy: -20, lw: 12 });
+    eye(430, 300, 78, 30, 18, { pr: 12 }); eye(600, 300, 74, 30, 20, { pr: 12 });
+    line([[350, 610], [430, 650], [520, 615]], 11);
+    shape([[400, 640], [470, 640], [462, 690], [410, 688]], '#f26d7d', { lw: 7 });                                          // tongue
+  },
+  // 3 · KEYHOLE: two eyes peeking through a keyhole. "Every everyday thing has a secret."
+  keyhole() {
+    bands(['#19b3a6', '#12a194', '#0c8e83']);
+    sparkle(250, 230, 40, '#fff1a8'); sparkle(840, 860, 30, '#fff1a8');
+    const kh = ell(540, 430, 250, 250, Math.PI * 0.72, Math.PI * 2.28, 70).concat([[700, 900], [380, 900]]);
+    shape(kh, '#2b2140', { lw: 12 });
+    X.save(); trace(kh); X.clip(); X.fillStyle = '#3a2d55'; X.fillRect(300, 560, 480, 360); X.restore();
+    eye(450, 430, 100, -38, 16, { pr: 14 }); eye(640, 430, 100, -36, 18, { pr: 14 });
+    line([[360, 300], [450, 270], [520, 300]], 11, '#fffdf7'); line([[570, 290], [650, 262], [730, 286]], 11, '#fffdf7');
+  },
+  // 4 · MIND-BLOWN: the lid of the head pops off with a starburst. The "what the..." reaction.
+  blown() {
+    bands(['#2f6bff', '#2559e8', '#1d48cf']);
+    const burst = []; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, r = i % 2 ? 150 : 260; burst.push([540 + Math.cos(a) * r, 330 + Math.sin(a) * r * 0.7]); }
+    shape(burst, '#ffe14d', { shade: '#ffb23d', sx: -14, sy: -14 });
+    shape(ell(540, 700, 270, 260, Math.PI * 1.05, Math.PI * 1.95, 40).concat(ell(540, 700, 270, 290, 0, Math.PI, 40)), '#ffb8a3', { shade: '#f08f78', sx: -22, sy: -18 });
+    shape(ell(560, 330, 230, 60, 0, Math.PI * 2, 60, -0.35), '#ffb8a3', { shade: '#f08f78' });                            // flying lid
+    eye(450, 690, 104, 0, -36, { pr: 13 }); eye(640, 690, 104, 0, -36, { pr: 13 });
+    shape(ell(545, 865, 62, 52), '#4a1f3a', { lw: 9 }); shape(ell(545, 885, 32, 16), '#f26d7d', { line: false });
+    word('?!', 820, 210, 170, '#ffffff', { lw: 20, rot: 0.2 });
+  },
+  // 5 · TV-HEAD: a retro TV as the head, the face lives on the screen. Sitcom + household sci-fi junk.
+  tvhead() {
+    bands(['#ff5c8a', '#f2477a', '#e2366a']);
+    line([[470, 230], [400, 120]], 10); line([[610, 230], [700, 110]], 10);
+    shape(ell(400, 118, 22, 22), '#ffe14d', { lw: 7 }); shape(ell(700, 108, 22, 22), '#ffe14d', { lw: 7 });
+    shape(rrect(210, 230, 870, 860, 90), '#f6e7c8', { shade: '#dcc69f', sx: -26, sy: -22, lw: 12 });                     // cabinet
+    shape(rrect(270, 300, 700, 780, 70), '#7ee0c3', { shade: '#56c3a5', sx: -16, sy: -16, lw: 11 });                    // screen
+    for (let y = 320; y < 770; y += 26) { X.fillStyle = 'rgba(36,26,46,0.07)'; X.fillRect(280, y, 410, 8); }
+    eye(415, 500, 86, 32, 6, { lid: 0.38, skin: '#7ee0c3', pr: 12 }); eye(570, 505, 82, 32, 8, { pr: 12 });
+    line([[420, 660], [490, 640], [560, 668]], 11);
+    shape(ell(785, 430, 40, 40), '#ff8a2a', { lw: 8 }); shape(ell(785, 560, 40, 40), '#ff8a2a', { lw: 8 });
+    line([[750, 680], [820, 680]], 9); line([[750, 720], [820, 720]], 9);
+  },
+  // 6 · WORDMARK: ZYLQOR sticker, the O is an eyeball. For banners, end cards and the watermark.
+  wordmark() {
+    bands(['#ffe14d', '#ffd23a', '#ffc327']);
+    shape(rrect(90, 370, 990, 710, 160), '#ff5c5c', { shade: '#e23f4a', sx: -18, sy: -18, lw: 13 });
+    word('ZYLQ', 428, 548, 230, '#fffdf7', { lw: 26, rot: -0.04 });
+    eye(768, 540, 76, 26, 18, { pr: 13 });
+    word('R', 898, 548, 230, '#fffdf7', { lw: 26, rot: 0.03 });
+    word('hidden stories', 540, 800, 92, '#fffdf7', { lw: 18, rot: -0.03 });
+    sparkle(170, 250, 44, '#ffffff'); sparkle(930, 860, 36, '#ffffff');
+  },
+};
+
+window.draw = (name) => { SEED = 1; X.clearRect(0, 0, 1080, 1080); LOGOS[name](); grain(); return true; };
+window.NAMES = Object.keys(LOGOS);
+window.READY = document.fonts.load('100px Baloo').then(() => true);
+</script></body></html>
