@@ -118,8 +118,39 @@ Why: on reels #1 and #2 every one of these problems was caught by hand: cropped 
 Goal: an automatic check after every render that finds these problems and fixes them, or flags them, before the user sees the video.
 - Q&A: 20 questions asked on 18 Dec 2026. Answers go below.
 
-#### QA Critic answers
-_(pending)_
+#### QA Critic answers (18 Dec 2026)
+
+| # | Topic | Decision |
+|---|---|---|
+| 1 | When | A quick pass on draft stills, then a full pass on the final render |
+| 2 | Fix or report | Fix simple things itself (label position, subtitle timing, loudness); report anything bigger |
+| 3 | Retries | Up to 3 fix-and-recheck rounds, then ask the user |
+| 4 | Gate | Block on serious problems (wrong fact, cut-off text, loudness off target); warn on small ones |
+| 5 | Safe zones | Instagram Reels 9:16 safe zone, plus TikTok and Shorts |
+| 6 | Picture problems | Cut-off text, overlaps, text too small for a phone, low contrast, empty frames, flicker, frozen frames |
+| 7 | Look | Scores composition, clutter and hook strength with notes; never blocks delivery |
+| 8 | Frames checked | Every scene change, plus 2 frames a second, plus every frame of the first 3 seconds |
+| 9 | Reading time | Each subtitle stays up at least 1.8 s, or speech length + 0.6 s if longer |
+| 10 | Subtitle match | Speech-to-text on the final mix, compared word by word with the subtitles |
+| 11 | Spelling | Checks on-screen text |
+| 12 | Loudness | −14 LUFS, peaks below −1 dB |
+| 13 | Audio problems | Voice under the music, clipping, a silence louder than the speech, clicks at cuts, dead air over 1.5 s, music running past the end |
+| 14 | Sound on action | Warns when an on-screen action has no sound |
+| 15 | Facts | Pulls every claim out of the script, needs 2 independent sources each (official or manufacturer first), saves them to FACTS.md |
+| 16 | Conflicting sources | Follows the official source, rewrites the line, tells the user what changed |
+| 17 | Caption | Checks facts, banned or spammy hashtags, and that the hook is in the first 125 characters |
+| 18 | Report | **Exported as a PDF and shown inline in the chat.** One page: pass or fail for each check, thumbnails of the problem frames, what was fixed |
+| 19 | Benchmarks | Compares against past reels and niche winners using Pulse data; Apify niche data until Pulse exists |
+| 20 | Any video | Works on any MP4 dropped in, not just Mizcraft renders |
+
+### App concept (clarified 18 Dec 2026)
+**Mizcraft is a chat app.** It looks and feels like a chatbot, but it works the way Claude Code does, and it's built for making videos.
+- The main screen is a chat with Claude.
+- Tools such as Cerium, QA Critic and the renderers run from the chat, and their results show inside the chat:
+  - videos and stills
+  - PDF reports, shown inline
+  - Cerium's live web browsing
+- No separate dashboards are needed. Every tool should be able to show its output inline.
 
 #### Cerium: points to settle before building
 - **WebView as the scraping browser (3, 9, 11):** on Windows, WebView2 is Chromium-based and exposes CDP when started with remote debugging. Playwright, Crawl4AI and Crawlee can connect to it with `connectOverCDP`, so one engine serves the scrapers and also shows live in the chat panel. Instaloader and yt-dlp don't use a browser (plain HTTP), but they can reuse its cookies. Needs a quick spike to prove that Crawl4AI and Crawlee attach cleanly to a WebView2 instance.
