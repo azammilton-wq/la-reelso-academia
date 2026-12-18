@@ -143,6 +143,14 @@ Goal: an automatic check after every render that finds these problems and fixes 
 | 19 | Benchmarks | Compares against past reels and niche winners using Pulse data; Apify niche data until Pulse exists |
 | 20 | Any video | Works on any MP4 dropped in, not just Mizcraft renders |
 
+### Tool 4: Voice & Sound Studio
+Why: Kokoro, the voice used so far, is clear but flat, and that's part of why reel #1 felt average. Music and SFX were built by hand for each reel.
+Goal: one studio for narration (several engines, cloning, pacing control), music, SFX, mixing and mastering, with every result shown inline in the chat.
+- Q&A: 20 questions asked on 18 Dec 2026. Answers go below.
+
+#### Voice & Sound Studio answers
+_(pending)_
+
 ### App concept (clarified 18 Dec 2026)
 **Mizcraft is a chat app.** It looks and feels like a chatbot, but it works the way Claude Code does, and it's built for making videos.
 - The main screen is a chat with Claude.
